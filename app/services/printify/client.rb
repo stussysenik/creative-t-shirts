@@ -55,7 +55,4 @@ module Printify
       end
     end
   end
-
-  class ApiError < StandardError; end
-  class RateLimitError < ApiError; end
 end
