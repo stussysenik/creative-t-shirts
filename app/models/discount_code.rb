@@ -26,7 +26,7 @@ class DiscountCode < ApplicationRecord
     if percentage?
       (subtotal_cents * discount_value / 100.0).round
     else
-      [discount_value, subtotal_cents].min
+      [ discount_value, subtotal_cents ].min
     end
   end
 end

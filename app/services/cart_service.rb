@@ -22,7 +22,7 @@ class CartService
     if qty <= 0
       remove(variant_id)
     else
-      cart[variant_id.to_s] = [qty, max_quantity].min
+      cart[variant_id.to_s] = [ qty, max_quantity ].min
       save_cart
     end
   end

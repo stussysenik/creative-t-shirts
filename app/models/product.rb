@@ -6,7 +6,7 @@ class Product < ApplicationRecord
   has_many :favorites, dependent: :destroy
 
   include PgSearch::Model
-  pg_search_scope :search_by_title, against: [:title, :tagline, :description],
+  pg_search_scope :search_by_title, against: [ :title, :tagline, :description ],
     using: { tsearch: { prefix: true } }
 
   enum :status, { draft: 0, active: 1, archived: 2 }
