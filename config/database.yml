@@ -87,9 +87,7 @@ test:
 production:
   primary: &primary_production
     <<: *default
-    database: creative_t_shirts_production
-    username: creative_t_shirts
-    password: <%= ENV["CREATIVE_T_SHIRTS_DATABASE_PASSWORD"] %>
+    url: <%= ENV["DATABASE_URL"] %>
   cache:
     <<: *primary_production
     database: creative_t_shirts_production_cache
