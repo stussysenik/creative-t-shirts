@@ -1,0 +1,30 @@
+<div class="flex justify-between items-center mb-6">
+  <h1 class="text-2xl font-bold">Collections</h1>
+  <%= link_to "New Collection", new_admin_collection_path, class: "px-4 py-2 rounded-lg text-white text-sm font-medium", style: "background: var(--color-primary);" %>
+</div>
+
+<div class="bg-white rounded-lg shadow-sm overflow-hidden">
+  <table class="w-full text-sm">
+    <thead>
+      <tr style="background: var(--color-surface);">
+        <th class="text-left p-3 font-medium">Title</th>
+        <th class="text-left p-3 font-medium">Products</th>
+        <th class="text-left p-3 font-medium">Position</th>
+        <th class="text-right p-3 font-medium">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @collections.each do |collection| %>
+        <tr class="border-t" style="border-color: var(--color-surface);">
+          <td class="p-3 font-medium"><%= collection.title %></td>
+          <td class="p-3"><%= collection.products.count %></td>
+          <td class="p-3"><%= collection.position %></td>
+          <td class="p-3 text-right">
+            <%= link_to "Edit", edit_admin_collection_path(collection), class: "text-sm underline mr-3" %>
+            <%= button_to "Delete", admin_collection_path(collection), method: :delete, class: "text-sm underline", style: "color: #ef4444;", data: { turbo_confirm: "Delete?" } %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

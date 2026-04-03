@@ -1,0 +1,14 @@
+<footer class="border-t mt-16 py-12" style="border-color: var(--color-surface); color: var(--color-muted);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+      <div class="text-sm">
+        &copy; <%= Date.current.year %> <%= white_label.brand.name %>. All rights reserved.
+      </div>
+      <div class="flex gap-6 text-sm">
+        <%= link_to "Shop", products_path, class: "hover:opacity-70 transition" %>
+        <%= link_to "Collections", collections_path, class: "hover:opacity-70 transition" %>
+        <%= link_to "About", about_path, class: "hover:opacity-70 transition" %>
+      </div>
+    </div>
+  </div>
+</footer>

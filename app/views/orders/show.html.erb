@@ -1,0 +1,66 @@
+<div class="max-w-3xl mx-auto">
+  <h1 class="text-2xl font-bold mb-2">Order <%= @order.order_number %></h1>
+  <p class="mb-8" style="color: var(--color-muted);">Placed <%= @order.created_at.strftime("%B %d, %Y at %I:%M %p") %></p>
+
+  <!-- Status -->
+  <div class="mb-8 p-4 rounded-lg" style="background: var(--color-surface); border-radius: var(--border-radius);">
+    <span class="inline-block px-3 py-1 rounded-full text-sm font-medium text-white" style="background: var(--color-primary);">
+      <%= @order.status.humanize %>
+    </span>
+  </div>
+
+  <!-- Items -->
+  <h2 class="text-lg font-bold mb-4">Items</h2>
+  <div class="space-y-3 mb-8">
+    <% @order.line_items.each do |item| %>
+      <div class="flex justify-between items-center p-4 rounded-lg border" style="border-color: var(--color-surface); border-radius: var(--border-radius);">
+        <div>
+          <p class="font-medium"><%= item.product_title %></p>
+          <p class="text-sm" style="color: var(--color-muted);"><%= item.variant_description %> x <%= item.quantity %></p>
+        </div>
+        <p class="font-medium"><%= format_price(item.total_cents) %></p>
+      </div>
+    <% end %>
+  </div>
+
+  <!-- Totals -->
+  <div class="p-6 rounded-lg mb-8" style="background: var(--color-surface); border-radius: var(--border-radius);">
+    <div class="flex justify-between text-sm mb-2">
+      <span>Subtotal</span>
+      <span><%= format_price(@order.subtotal_cents) %></span>
+    </div>
+    <% if @order.discount_cents.to_i > 0 %>
+      <div class="flex justify-between text-sm mb-2" style="color: var(--color-secondary);">
+        <span>Discount</span>
+        <span>-<%= format_price(@order.discount_cents) %></span>
+      </div>
+    <% end %>
+    <div class="flex justify-between text-sm mb-2">
+      <span>Shipping</span>
+      <span><%= @order.shipping_cents.to_i > 0 ? format_price(@order.shipping_cents) : "Free" %></span>
+    </div>
+    <div class="flex justify-between font-bold text-lg pt-3 border-t" style="border-color: var(--color-bg);">
+      <span>Total</span>
+      <span><%= format_price(@order.total_cents) %></span>
+    </div>
+  </div>
+
+  <!-- Timeline -->
+  <% if @events.any? %>
+  <h2 class="text-lg font-bold mb-4">Timeline</h2>
+  <div class="space-y-3">
+    <% @events.each do |event| %>
+      <div class="flex items-start gap-3">
+        <div class="w-2 h-2 rounded-full mt-2" style="background: var(--color-primary);"></div>
+        <div>
+          <p class="font-medium text-sm"><%= event.status.humanize %></p>
+          <p class="text-xs" style="color: var(--color-muted);"><%= event.created_at.strftime("%B %d, %Y at %I:%M %p") %></p>
+          <% if event.metadata.is_a?(Hash) && event.metadata["tracking_url"] %>
+            <p class="text-sm mt-1"><%= link_to "Track Shipment", event.metadata["tracking_url"], target: "_blank", class: "underline", style: "color: var(--color-secondary);" %></p>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+  <% end %>
+</div>

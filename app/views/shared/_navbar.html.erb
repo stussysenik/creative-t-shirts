@@ -1,0 +1,44 @@
+<nav class="border-b" style="border-color: var(--color-surface);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16">
+      <!-- Logo -->
+      <div class="flex items-center gap-8">
+        <%= link_to root_path, class: "text-xl font-bold tracking-tight", style: "color: var(--color-primary);" do %>
+          <%= white_label.brand.name %>
+        <% end %>
+        <div class="hidden md:flex items-center gap-6">
+          <%= link_to "Shop", products_path, class: "text-sm hover:opacity-70 transition" %>
+          <%= link_to "Collections", collections_path, class: "text-sm hover:opacity-70 transition" %>
+          <%= link_to "About", about_path, class: "text-sm hover:opacity-70 transition" %>
+        </div>
+      </div>
+
+      <!-- Right -->
+      <div class="flex items-center gap-4">
+        <% if Current.user %>
+          <%= link_to "Orders", orders_path, class: "text-sm hover:opacity-70 transition" %>
+          <%= link_to "Favorites", favorites_path, class: "text-sm hover:opacity-70 transition" %>
+          <% if Current.user.admin? %>
+            <%= link_to "Admin", admin_root_path, class: "text-sm font-medium", style: "color: var(--color-secondary);" %>
+          <% end %>
+          <%= button_to "Log out", session_path, method: :delete, class: "text-sm hover:opacity-70 transition" %>
+        <% else %>
+          <%= link_to "Log in", new_session_path, class: "text-sm hover:opacity-70 transition" %>
+          <%= link_to "Sign up", new_registration_path, class: "text-sm font-medium px-4 py-2 rounded-lg text-white", style: "background: var(--color-primary);" %>
+        <% end %>
+
+        <!-- Cart -->
+        <turbo-frame id="cart_icon" target="_top">
+          <%= link_to cart_path, class: "relative text-sm hover:opacity-70 transition" do %>
+            Cart
+            <% if current_cart.item_count > 0 %>
+              <span class="absolute -top-2 -right-3 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center" style="background: var(--color-secondary); font-size: 10px;">
+                <%= current_cart.item_count %>
+              </span>
+            <% end %>
+          <% end %>
+        </turbo-frame>
+      </div>
+    </div>
+  </div>
+</nav>

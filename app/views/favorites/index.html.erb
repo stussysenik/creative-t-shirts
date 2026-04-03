@@ -1,0 +1,19 @@
+<h1 class="text-2xl font-bold mb-8">Your Favorites</h1>
+
+<% if @favorites.any? %>
+  <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+    <% @favorites.each do |favorite| %>
+      <div class="relative">
+        <%= render "products/card", product: favorite.product %>
+        <%= button_to favorite_path(favorite), method: :delete, class: "absolute top-2 right-2 text-sm px-2 py-1 rounded bg-white shadow", style: "color: var(--color-secondary);" do %>
+          &times;
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <div class="text-center py-16">
+    <p style="color: var(--color-muted);">No favorites yet.</p>
+    <%= link_to "Browse Products", products_path, class: "inline-block mt-4 px-6 py-3 rounded-lg text-white font-medium", style: "background: var(--color-primary); border-radius: var(--border-radius);" %>
+  </div>
+<% end %>

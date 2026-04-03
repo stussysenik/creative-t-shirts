@@ -1,0 +1,44 @@
+# White-Label Store Configuration
+# Change these values to rebrand the entire store.
+# No code changes needed — just edit this file.
+
+brand:
+  name: "Creative Tees"
+  tagline: "Wear Your Words"
+  description: "Unique text-based t-shirts that say what you're thinking."
+  support_email: "hello@creativetees.com"
+  logo_path: "logo.svg"
+  favicon_path: "favicon.ico"
+
+theme:
+  primary_color: "#1a1a2e"
+  secondary_color: "#e94560"
+  background_color: "#ffffff"
+  surface_color: "#f8f9fa"
+  text_color: "#16213e"
+  text_muted_color: "#6b7280"
+  font_family: "Inter"
+  tee_font_family: "Arial, Helvetica, sans-serif"
+  border_radius: "0.5rem"
+
+social:
+  instagram: ""
+  twitter: ""
+  tiktok: ""
+
+seo:
+  default_title: "Creative Tees — Wear Your Words"
+  default_description: "Unique text-based t-shirts that say what you're thinking."
+  og_image: "og-default.jpg"
+
+store:
+  currency: "USD"
+  currency_symbol: "$"
+  free_shipping_threshold_cents: 7500
+  default_shipping_cents: 499
+  max_cart_quantity: 10
+
+referral:
+  enabled: true
+  discount_percentage: 10
+  referee_discount_percentage: 10

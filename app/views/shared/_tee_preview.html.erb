@@ -1,0 +1,48 @@
+<%# Renders an SVG t-shirt silhouette with text on the chest area.
+    Parameters:
+      text     — String to display on the t-shirt
+      size     — :sm (card), :md (default), :lg (detail page)
+      tee_color — hex color for the t-shirt fill (default: "white")
+%>
+<% text ||= "" %>
+<% size ||= :md %>
+<% tee_color ||= "white" %>
+<% font_family = white_label.theme.tee_font_family || "Arial, Helvetica, sans-serif" %>
+<% max_font = { sm: 28, md: 36, lg: 48 }[size] || 36 %>
+<% min_font = 10 %>
+
+<div class="tee-preview-wrap"
+     data-controller="tee-text"
+     data-tee-text-text-value="<%= text %>"
+     data-tee-text-max-size-value="<%= max_font %>"
+     data-tee-text-min-size-value="<%= min_font %>"
+     data-tee-text-font-value="<%= font_family %>"
+     style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+  <svg viewBox="0 0 300 350"
+       fill="none"
+       xmlns="http://www.w3.org/2000/svg"
+       style="width: 85%; height: 85%;"
+       data-tee-text-target="svg">
+    <!-- T-shirt body -->
+    <path d="M150 28 Q120 28 105 30 L58 50 L12 82 L34 142 L62 130 L62 312 Q62 328 78 328 L222 328 Q238 328 238 312 L238 130 L266 142 L288 82 L242 50 L195 30 Q180 28 150 28Z"
+          fill="<%= tee_color %>" stroke="#d1d5db" stroke-width="1.5"/>
+    <!-- Collar -->
+    <path d="M128 28 Q140 46 150 50 Q160 46 172 28"
+          fill="none" stroke="#d1d5db" stroke-width="1.5"/>
+    <!-- Sleeve seams -->
+    <path d="M62 130 L62 78" fill="none" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="4 3"/>
+    <path d="M238 130 L238 78" fill="none" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="4 3"/>
+
+    <!-- Chest text area: centered around y=175, width ~60% (90-210) -->
+    <text data-tee-text-target="textEl"
+          x="150" y="175"
+          text-anchor="middle"
+          dominant-baseline="central"
+          font-family="<%= font_family %>"
+          font-weight="bold"
+          font-size="<%= max_font %>"
+          fill="#1a1a2e">
+      <%= text %>
+    </text>
+  </svg>
+</div>

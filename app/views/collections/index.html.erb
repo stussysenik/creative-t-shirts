@@ -1,0 +1,11 @@
+<h1 class="text-2xl font-bold mb-8">Collections</h1>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+  <% @collections.each do |collection| %>
+    <%= link_to collection_path(collection.slug), class: "group p-8 rounded-lg border hover:shadow-md transition", style: "border-color: var(--color-surface); border-radius: var(--border-radius);" do %>
+      <h2 class="text-xl font-bold mb-2 group-hover:opacity-70 transition"><%= collection.title %></h2>
+      <p class="text-sm mb-3" style="color: var(--color-muted);"><%= collection.description %></p>
+      <p class="text-sm font-medium" style="color: var(--color-secondary);"><%= collection.products.count %> designs</p>
+    <% end %>
+  <% end %>
+</div>

@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+/* T-shirt card hover interaction: text → tee crossfade */
+.tee-card { position: relative; overflow: hidden; }
+.tee-card-text {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  padding: 1.5rem; z-index: 2; transition: opacity 0.35s ease;
+}
+.tee-card-tee {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  z-index: 3; opacity: 0; transition: opacity 0.35s ease;
+  background: var(--color-surface);
+}
+.tee-card:hover .tee-card-text { opacity: 0; }
+.tee-card:hover .tee-card-tee { opacity: 1; }

@@ -1,0 +1,138 @@
+<div class="max-w-4xl mx-auto">
+  <div class="grid md:grid-cols-2 gap-12">
+    <!-- Product Visual: T-shirt silhouette -->
+    <div class="rounded-lg flex items-center justify-center p-8" style="aspect-ratio: 1/1.15; background: var(--color-surface); border-radius: var(--border-radius);">
+      <%= render "shared/tee_preview", text: @product.tagline || @product.title, size: :lg %>
+    </div>
+
+    <!-- Product Details -->
+    <div data-controller="variant-selector" data-variant-selector-variants-value="<%= @variants.map { |v| { id: v.id, size: v.size, color: v.color, price_cents: v.price_cents, in_stock: v.in_stock } }.to_json %>">
+      <h1 class="text-2xl font-bold mb-1"><%= @product.title %></h1>
+      <div class="mb-2">
+        <span class="text-xs font-mono px-2 py-1 rounded" style="background: var(--color-surface); color: var(--color-muted);">/products/<%= @product.slug %></span>
+      </div>
+      <p class="text-2xl font-semibold mb-4" data-variant-selector-target="price" style="color: var(--color-primary);">
+        <%= format_price(@product.base_price_cents) %>
+      </p>
+
+      <% if @product.average_rating > 0 %>
+        <div class="flex items-center gap-2 mb-4 text-sm" style="color: var(--color-muted);">
+          <span><%= @product.average_rating %> / 5</span>
+          <span>(<%= @product.reviews.count %> reviews)</span>
+        </div>
+      <% end %>
+
+      <p class="mb-6" style="color: var(--color-muted);"><%= @product.description %></p>
+
+      <%= form_tag line_items_path, method: :post do %>
+        <%= hidden_field_tag :variant_id, @variants.first&.id, data: { variant_selector_target: "variantId" } %>
+
+        <!-- Size Selection -->
+        <div class="mb-4">
+          <label class="text-xs font-medium uppercase tracking-wider block mb-2" style="color: var(--color-muted);">Size</label>
+          <div class="flex gap-2 flex-wrap">
+            <% @variants.map(&:size).uniq.each_with_index do |size, i| %>
+              <button type="button"
+                      data-variant-selector-target="sizeBtn"
+                      data-type="size"
+                      data-value="<%= size %>"
+                      data-action="click->variant-selector#select"
+                      class="px-4 py-2 border rounded-lg text-sm font-medium transition hover:opacity-70 <%= 'ring-2 ring-primary' if i == 0 %>"
+                      style="border-color: var(--color-surface); border-radius: var(--border-radius);">
+                <%= size.upcase %>
+              </button>
+            <% end %>
+          </div>
+        </div>
+
+        <!-- Color Selection -->
+        <% colors = @variants.pluck(:color, :color_hex).uniq %>
+        <% if colors.length > 1 %>
+          <div class="mb-6">
+            <label class="text-xs font-medium uppercase tracking-wider block mb-2" style="color: var(--color-muted);">Color</label>
+            <div class="flex gap-2 flex-wrap">
+              <% colors.each_with_index do |(color, hex), i| %>
+                <button type="button"
+                        data-variant-selector-target="colorBtn"
+                        data-type="color"
+                        data-value="<%= color %>"
+                        data-action="click->variant-selector#select"
+                        class="w-8 h-8 rounded-full border-2 transition <%= 'ring-2 ring-primary' if i == 0 %>"
+                        style="background: <%= hex || '#333' %>; border-color: var(--color-surface);"
+                        title="<%= color %>">
+                </button>
+              <% end %>
+            </div>
+          </div>
+        <% end %>
+
+        <!-- Quantity + Add to Cart -->
+        <div class="flex items-center gap-4 mb-6">
+          <%= number_field_tag :quantity, 1, min: 1, max: 10, class: "w-20 px-3 py-2 border rounded-lg text-center", style: "border-color: var(--color-surface); border-radius: var(--border-radius);" %>
+          <button type="submit" class="flex-1 py-3 rounded-lg text-white font-medium transition hover:opacity-90" style="background: var(--color-primary); border-radius: var(--border-radius);">
+            Add to Cart
+          </button>
+        </div>
+      <% end %>
+
+      <!-- Favorite -->
+      <% if Current.user %>
+        <% existing = Current.user.favorites.find_by(product: @product) %>
+        <% if existing %>
+          <%= button_to "Remove from Favorites", favorite_path(existing), method: :delete, class: "text-sm underline", style: "color: var(--color-secondary);" %>
+        <% else %>
+          <%= button_to "Add to Favorites", favorites_path(product_id: @product.id), class: "text-sm underline", style: "color: var(--color-muted);" %>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+
+  <!-- Reviews -->
+  <section class="mt-16">
+    <h2 class="text-xl font-bold mb-6">Reviews</h2>
+
+    <% if Current.user && !@product.reviews.exists?(user: Current.user) %>
+      <%= form_with url: reviews_path, method: :post, class: "mb-8 p-6 rounded-lg", style: "background: var(--color-surface); border-radius: var(--border-radius);" do |f| %>
+        <%= hidden_field_tag :product_id, @product.id %>
+        <div class="mb-4">
+          <label class="text-sm font-medium block mb-1">Rating</label>
+          <%= select_tag "review[rating]", options_for_select((1..5).map { |n| ["#{n} star#{'s' if n > 1}", n] }, 5), class: "px-3 py-2 border rounded-lg text-sm", style: "border-color: var(--color-surface);" %>
+        </div>
+        <div class="mb-4">
+          <label class="text-sm font-medium block mb-1">Review</label>
+          <%= text_area_tag "review[body]", nil, rows: 3, class: "w-full px-3 py-2 border rounded-lg text-sm", style: "border-color: var(--color-surface); border-radius: var(--border-radius);", placeholder: "Share your thoughts..." %>
+        </div>
+        <button type="submit" class="px-6 py-2 rounded-lg text-white text-sm font-medium" style="background: var(--color-primary); border-radius: var(--border-radius);">Submit Review</button>
+      <% end %>
+    <% end %>
+
+    <div class="space-y-6">
+      <% @reviews.each do |review| %>
+        <div class="pb-6 border-b" style="border-color: var(--color-surface);">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="font-medium text-sm"><%= review.user.name || "Anonymous" %></span>
+            <span class="text-sm" style="color: var(--color-muted);"><%= review.rating %>/5</span>
+            <span class="text-sm" style="color: var(--color-muted);"><%= time_ago_in_words(review.created_at) %> ago</span>
+          </div>
+          <p class="text-sm"><%= review.body %></p>
+        </div>
+      <% end %>
+    </div>
+
+    <% if @reviews.empty? %>
+      <p style="color: var(--color-muted);">No reviews yet. Be the first!</p>
+    <% end %>
+  </section>
+
+  <!-- Related Products -->
+  <% if @related.any? %>
+  <section class="mt-16">
+    <h2 class="text-xl font-bold mb-6">You might also like</h2>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+      <% @related.each do |product| %>
+        <%= render "products/card", product: product %>
+      <% end %>
+    </div>
+  </section>
+  <% end %>
+</div>

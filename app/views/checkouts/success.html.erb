@@ -1,0 +1,11 @@
+<div class="max-w-lg mx-auto text-center py-16">
+  <div class="text-5xl mb-6">&#10003;</div>
+  <h1 class="text-2xl font-bold mb-4">Order Confirmed!</h1>
+  <% if @order %>
+    <p class="mb-2" style="color: var(--color-muted);">Order number: <strong><%= @order.order_number %></strong></p>
+    <p class="mb-8" style="color: var(--color-muted);">We'll email you at <strong><%= @order.email %></strong> with updates.</p>
+    <%= link_to "View Order", order_path(@order), class: "inline-block px-6 py-3 rounded-lg text-white font-medium", style: "background: var(--color-primary); border-radius: var(--border-radius);" %>
+  <% else %>
+    <p class="mb-8" style="color: var(--color-muted);">Your order has been placed. Check your email for confirmation.</p>
+  <% end %>
+</div>

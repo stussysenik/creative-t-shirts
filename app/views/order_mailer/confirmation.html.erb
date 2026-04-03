@@ -1,0 +1,16 @@
+<h1>Order Confirmed!</h1>
+<p>Hi, thanks for your order from <%= @brand.name %>.</p>
+<p><strong>Order:</strong> <%= @order.order_number %></p>
+
+<table>
+  <% @order.line_items.each do |item| %>
+    <tr>
+      <td><%= item.product_title %> (<%= item.variant_description %>)</td>
+      <td>x<%= item.quantity %></td>
+      <td>$<%= "%.2f" % (item.total_cents / 100.0) %></td>
+    </tr>
+  <% end %>
+</table>
+
+<p><strong>Total:</strong> $<%= "%.2f" % (@order.total_cents / 100.0) %></p>
+<p>We'll send you another email when your order ships.</p>

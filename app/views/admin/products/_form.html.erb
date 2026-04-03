@@ -1,0 +1,43 @@
+<%= form_with model: [:admin, product], class: "space-y-4 max-w-xl" do |f| %>
+  <% if product.errors.any? %>
+    <div class="p-4 rounded-lg text-sm" style="background: #fef2f2; color: #ef4444;">
+      <% product.errors.full_messages.each do |msg| %>
+        <p><%= msg %></p>
+      <% end %>
+    </div>
+  <% end %>
+
+  <div>
+    <label class="block text-sm font-medium mb-1">Title</label>
+    <%= f.text_field :title, class: "w-full px-4 py-3 border rounded-lg text-sm", style: "border-color: var(--color-surface);", required: true %>
+  </div>
+
+  <div>
+    <label class="block text-sm font-medium mb-1">Tagline (the creative text)</label>
+    <%= f.text_field :tagline, class: "w-full px-4 py-3 border rounded-lg text-sm", style: "border-color: var(--color-surface);" %>
+  </div>
+
+  <div>
+    <label class="block text-sm font-medium mb-1">Description</label>
+    <%= f.text_area :description, rows: 4, class: "w-full px-4 py-3 border rounded-lg text-sm", style: "border-color: var(--color-surface);" %>
+  </div>
+
+  <div>
+    <label class="block text-sm font-medium mb-1">Base Price (cents)</label>
+    <%= f.number_field :base_price_cents, class: "w-full px-4 py-3 border rounded-lg text-sm", style: "border-color: var(--color-surface);", required: true %>
+  </div>
+
+  <div>
+    <label class="block text-sm font-medium mb-1">Status</label>
+    <%= f.select :status, Product.statuses.keys.map { |s| [s.humanize, s] }, {}, class: "w-full px-4 py-3 border rounded-lg text-sm", style: "border-color: var(--color-surface);" %>
+  </div>
+
+  <div class="flex items-center gap-2">
+    <%= f.check_box :featured, class: "rounded" %>
+    <label class="text-sm font-medium">Featured product</label>
+  </div>
+
+  <button type="submit" class="px-6 py-3 rounded-lg text-white font-medium" style="background: var(--color-primary);">
+    <%= product.persisted? ? "Update Product" : "Create Product" %>
+  </button>
+<% end %>

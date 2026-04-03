@@ -1,0 +1,129 @@
+<div class="max-w-5xl">
+  <div class="mb-6">
+    <h1 class="text-2xl font-bold">Quick Tester</h1>
+    <p class="text-sm" style="color: var(--color-muted);">Type your text and see it on a tee instantly.</p>
+  </div>
+
+  <div class="grid grid-cols-2 gap-8" data-controller="tee-text" data-tee-text-text-value="" data-tee-text-max-size-value="48" data-tee-text-min-size-value="10" data-tee-text-font-value="<%= white_label.theme.tee_font_family || 'Arial, Helvetica, sans-serif' %>">
+    <%# Left: Form %>
+    <div>
+      <%= form_with url: admin_tester_path, method: :post, class: "space-y-4" do |f| %>
+        <div>
+          <label class="text-xs font-semibold uppercase tracking-wider block mb-1" style="color: var(--color-muted);">T-shirt Text</label>
+          <%= f.text_field :title,
+              value: @product.title,
+              class: "w-full px-4 py-3 border rounded-lg text-base font-semibold",
+              style: "font-family: #{white_label.theme.tee_font_family || 'Arial, Helvetica, sans-serif'}; border-color: var(--color-surface); border-radius: var(--border-radius);",
+              placeholder: "YOUR TEXT HERE",
+              autofocus: true,
+              data: { action: "input->tee-text#inputChanged", tee_text_target: "input" } %>
+        </div>
+
+        <div>
+          <label class="text-xs font-semibold uppercase tracking-wider block mb-1" style="color: var(--color-muted);">Slug (auto-generated)</label>
+          <div class="px-4 py-3 rounded-lg text-sm font-mono" style="background: var(--color-surface); color: var(--color-muted); border-radius: var(--border-radius);" data-tee-text-target="slug">
+            /products/<%= @product.title&.parameterize || "..." %>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="text-xs font-semibold uppercase tracking-wider block mb-1" style="color: var(--color-muted);">Price (cents)</label>
+            <%= f.number_field :base_price_cents,
+                value: @product.base_price_cents,
+                class: "w-full px-4 py-3 border rounded-lg text-sm",
+                style: "border-color: var(--color-surface); border-radius: var(--border-radius);",
+                min: 100, step: 100 %>
+          </div>
+          <div>
+            <label class="text-xs font-semibold uppercase tracking-wider block mb-1" style="color: var(--color-muted);">Collection</label>
+            <select name="collection_id" class="w-full px-4 py-3 border rounded-lg text-sm" style="border-color: var(--color-surface); border-radius: var(--border-radius); appearance: none;">
+              <option value="">None</option>
+              <% @collections.each do |c| %>
+                <option value="<%= c.id %>"><%= c.title %></option>
+              <% end %>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="text-xs font-semibold uppercase tracking-wider block mb-1" style="color: var(--color-muted);">Tagline (optional)</label>
+          <%= f.text_field :tagline,
+              value: @product.tagline,
+              class: "w-full px-4 py-3 border rounded-lg text-sm",
+              style: "border-color: var(--color-surface); border-radius: var(--border-radius);",
+              placeholder: "Short display text if different from title" %>
+        </div>
+
+        <div>
+          <label class="text-xs font-semibold uppercase tracking-wider block mb-1" style="color: var(--color-muted);">Description</label>
+          <%= f.text_area :description,
+              value: @product.description,
+              rows: 3,
+              class: "w-full px-4 py-3 border rounded-lg text-sm",
+              style: "border-color: var(--color-surface); border-radius: var(--border-radius);",
+              placeholder: "What's the story behind this design?" %>
+        </div>
+
+        <div class="flex gap-3 pt-2">
+          <button type="submit" name="product[status]" value="draft"
+                  class="flex-1 py-3 rounded-lg text-white font-semibold text-sm transition hover:opacity-90"
+                  style="background: var(--color-primary); border-radius: var(--border-radius);">
+            Save as Draft
+          </button>
+          <button type="submit" name="product[status]" value="active"
+                  class="py-3 px-6 rounded-lg font-semibold text-sm border transition hover:opacity-70"
+                  style="border-color: var(--color-surface); border-radius: var(--border-radius);">
+            Publish
+          </button>
+        </div>
+      <% end %>
+
+      <% if @product.errors.any? %>
+        <div class="mt-4 p-4 rounded-lg text-sm" style="background: #fef2f2; color: #991b1b; border-radius: var(--border-radius);">
+          <ul class="list-disc list-inside">
+            <% @product.errors.full_messages.each do |msg| %>
+              <li><%= msg %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+    </div>
+
+    <%# Right: Live Preview %>
+    <div class="flex flex-col items-center">
+      <label class="text-xs font-semibold uppercase tracking-wider block mb-3 self-start" style="color: var(--color-muted);">Live Preview</label>
+      <div class="w-full rounded-lg flex items-center justify-center p-6" style="aspect-ratio: 1/1.15; background: var(--color-surface); border-radius: var(--border-radius);">
+        <div class="w-full h-full" style="display: flex; align-items: center; justify-content: center;">
+          <svg viewBox="0 0 300 350"
+               fill="none"
+               xmlns="http://www.w3.org/2000/svg"
+               style="width: 85%; height: 85%;"
+               data-tee-text-target="svg">
+            <%# T-shirt body %>
+            <path d="M150 28 Q120 28 105 30 L58 50 L12 82 L34 142 L62 130 L62 312 Q62 328 78 328 L222 328 Q238 328 238 312 L238 130 L266 142 L288 82 L242 50 L195 30 Q180 28 150 28Z"
+                  fill="white" stroke="#d1d5db" stroke-width="1.5"/>
+            <%# Collar %>
+            <path d="M128 28 Q140 46 150 50 Q160 46 172 28"
+                  fill="none" stroke="#d1d5db" stroke-width="1.5"/>
+            <%# Sleeve seams %>
+            <path d="M62 130 L62 78" fill="none" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="4 3"/>
+            <path d="M238 130 L238 78" fill="none" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="4 3"/>
+
+            <%# Text element — controlled by Stimulus %>
+            <text data-tee-text-target="textEl"
+                  x="150" y="175"
+                  text-anchor="middle"
+                  dominant-baseline="central"
+                  font-family="<%= white_label.theme.tee_font_family || 'Arial, Helvetica, sans-serif' %>"
+                  font-weight="bold"
+                  font-size="48"
+                  fill="#1a1a2e">
+            </text>
+          </svg>
+        </div>
+      </div>
+      <p class="text-xs mt-2" style="color: var(--color-muted);">Text auto-sizes to fit</p>
+    </div>
+  </div>
+</div>

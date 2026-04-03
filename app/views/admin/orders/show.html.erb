@@ -1,0 +1,36 @@
+<h1 class="text-2xl font-bold mb-2">Order <%= @order.order_number %></h1>
+<p class="mb-6" style="color: var(--color-muted);"><%= @order.email %> &middot; <%= @order.created_at.strftime("%B %d, %Y") %></p>
+
+<div class="grid md:grid-cols-2 gap-6">
+  <div class="bg-white p-6 rounded-lg shadow-sm">
+    <h2 class="font-bold mb-4">Items</h2>
+    <% @order.line_items.each do |item| %>
+      <div class="flex justify-between py-2 border-b" style="border-color: var(--color-surface);">
+        <div>
+          <p class="font-medium"><%= item.product_title %></p>
+          <p class="text-xs" style="color: var(--color-muted);"><%= item.variant_description %> x <%= item.quantity %></p>
+        </div>
+        <p><%= format_price(item.total_cents) %></p>
+      </div>
+    <% end %>
+    <div class="flex justify-between pt-3 font-bold">
+      <span>Total</span>
+      <span><%= format_price(@order.total_cents) %></span>
+    </div>
+  </div>
+
+  <div class="bg-white p-6 rounded-lg shadow-sm">
+    <h2 class="font-bold mb-4">Timeline</h2>
+    <div class="space-y-3">
+      <% @events.each do |event| %>
+        <div class="flex items-start gap-3">
+          <div class="w-2 h-2 rounded-full mt-2" style="background: var(--color-primary);"></div>
+          <div>
+            <p class="font-medium text-sm"><%= event.status.humanize %></p>
+            <p class="text-xs" style="color: var(--color-muted);"><%= event.created_at.strftime("%b %d at %I:%M %p") %></p>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

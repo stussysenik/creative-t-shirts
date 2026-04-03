@@ -1,0 +1,5 @@
+<h1>Your Order Has Shipped!</h1>
+<p>Great news! Order <strong><%= @order.order_number %></strong> is on its way.</p>
+<% if @tracking && @tracking["tracking_url"] %>
+  <p><a href="<%= @tracking["tracking_url"] %>">Track your shipment</a></p>
+<% end %>

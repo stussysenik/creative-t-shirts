@@ -1,0 +1,41 @@
+<div class="max-w-md mx-auto py-12">
+  <h1 class="text-2xl font-bold mb-6 text-center">Create Account</h1>
+
+  <%= form_with model: @user, url: registration_path, class: "space-y-4" do |f| %>
+    <% if @user.errors.any? %>
+      <div class="p-4 rounded-lg text-sm" style="background: #fef2f2; color: #ef4444; border-radius: var(--border-radius);">
+        <% @user.errors.full_messages.each do |msg| %>
+          <p><%= msg %></p>
+        <% end %>
+      </div>
+    <% end %>
+
+    <div>
+      <label class="block text-sm font-medium mb-1">Name</label>
+      <%= f.text_field :name, class: "w-full px-4 py-3 border rounded-lg text-sm", style: "border-color: var(--color-surface); border-radius: var(--border-radius);", placeholder: "Your name" %>
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium mb-1">Email</label>
+      <%= f.email_field :email_address, class: "w-full px-4 py-3 border rounded-lg text-sm", style: "border-color: var(--color-surface); border-radius: var(--border-radius);", placeholder: "you@example.com", required: true %>
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium mb-1">Password</label>
+      <%= f.password_field :password, class: "w-full px-4 py-3 border rounded-lg text-sm", style: "border-color: var(--color-surface); border-radius: var(--border-radius);", placeholder: "At least 8 characters", required: true %>
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium mb-1">Confirm Password</label>
+      <%= f.password_field :password_confirmation, class: "w-full px-4 py-3 border rounded-lg text-sm", style: "border-color: var(--color-surface); border-radius: var(--border-radius);", required: true %>
+    </div>
+
+    <button type="submit" class="w-full py-3 rounded-lg text-white font-medium transition hover:opacity-90" style="background: var(--color-primary); border-radius: var(--border-radius);">
+      Sign Up
+    </button>
+  <% end %>
+
+  <p class="text-center text-sm mt-6" style="color: var(--color-muted);">
+    Already have an account? <%= link_to "Log in", new_session_path, class: "underline" %>
+  </p>
+</div>

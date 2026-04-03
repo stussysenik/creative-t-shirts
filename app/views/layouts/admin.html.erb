@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Admin — <%= white_label.brand.name %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <style>
+      :root {
+        --color-primary: <%= white_label.theme.primary_color %>;
+        --color-secondary: <%= white_label.theme.secondary_color %>;
+        --color-surface: <%= white_label.theme.surface_color %>;
+        --color-text: <%= white_label.theme.text_color %>;
+        --color-muted: <%= white_label.theme.text_muted_color %>;
+        --border-radius: <%= white_label.theme.border_radius %>;
+      }
+    </style>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+  <body class="min-h-screen flex" style="font-family: system-ui, sans-serif; background: var(--color-surface); color: var(--color-text);">
+    <!-- Sidebar -->
+    <aside class="w-56 bg-white border-r p-6 shrink-0" style="border-color: var(--color-surface);">
+      <h2 class="text-lg font-bold mb-6" style="color: var(--color-primary);">
+        <%= link_to "Admin", admin_root_path %>
+      </h2>
+      <nav class="space-y-2 text-sm">
+        <%= link_to "Dashboard", admin_root_path, class: "block py-2 px-3 rounded-lg hover:bg-gray-50" %>
+        <%= link_to "Products", admin_products_path, class: "block py-2 px-3 rounded-lg hover:bg-gray-50" %>
+        <%= link_to "Tester", admin_tester_path, class: "block py-2 px-3 rounded-lg hover:bg-gray-50" %>
+        <%= link_to "Collections", admin_collections_path, class: "block py-2 px-3 rounded-lg hover:bg-gray-50" %>
+        <%= link_to "Orders", admin_orders_path, class: "block py-2 px-3 rounded-lg hover:bg-gray-50" %>
+        <%= link_to "Discounts", admin_discount_codes_path, class: "block py-2 px-3 rounded-lg hover:bg-gray-50" %>
+        <%= link_to "Reviews", admin_reviews_path, class: "block py-2 px-3 rounded-lg hover:bg-gray-50" %>
+        <hr class="my-4" style="border-color: var(--color-surface);">
+        <%= link_to "View Store", root_path, class: "block py-2 px-3 rounded-lg hover:bg-gray-50", style: "color: var(--color-muted);" %>
+      </nav>
+    </aside>
+
+    <!-- Main -->
+    <main class="flex-1 p-8">
+      <%= render "shared/flash" %>
+      <%= yield %>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,28 @@
+<h1 class="text-2xl font-bold mb-6">Reviews</h1>
+
+<div class="bg-white rounded-lg shadow-sm overflow-hidden">
+  <table class="w-full text-sm">
+    <thead>
+      <tr style="background: var(--color-surface);">
+        <th class="text-left p-3 font-medium">Product</th>
+        <th class="text-left p-3 font-medium">User</th>
+        <th class="text-left p-3 font-medium">Rating</th>
+        <th class="text-left p-3 font-medium">Review</th>
+        <th class="text-right p-3 font-medium">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @reviews.each do |review| %>
+        <tr class="border-t" style="border-color: var(--color-surface);">
+          <td class="p-3"><%= review.product.title %></td>
+          <td class="p-3"><%= review.user.name || review.user.email_address %></td>
+          <td class="p-3"><%= review.rating %>/5</td>
+          <td class="p-3 max-w-xs truncate"><%= review.body %></td>
+          <td class="p-3 text-right">
+            <%= button_to "Delete", admin_review_path(review), method: :delete, class: "text-sm underline", style: "color: #ef4444;", data: { turbo_confirm: "Delete this review?" } %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

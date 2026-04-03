@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title><%= content_for(:title) || white_label.seo.default_title %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="<%= content_for(:description) || white_label.seo.default_description %>">
+    <meta property="og:title" content="<%= content_for(:title) || white_label.seo.default_title %>">
+    <meta property="og:description" content="<%= content_for(:description) || white_label.seo.default_description %>">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= yield :head %>
+
+    <style>
+      :root {
+        --color-primary: <%= white_label.theme.primary_color %>;
+        --color-secondary: <%= white_label.theme.secondary_color %>;
+        --color-bg: <%= white_label.theme.background_color %>;
+        --color-surface: <%= white_label.theme.surface_color %>;
+        --color-text: <%= white_label.theme.text_color %>;
+        --color-muted: <%= white_label.theme.text_muted_color %>;
+        --font-family: '<%= white_label.theme.font_family %>', system-ui, sans-serif;
+        --border-radius: <%= white_label.theme.border_radius %>;
+      }
+    </style>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=<%= white_label.theme.font_family %>:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="min-h-screen flex flex-col" style="font-family: var(--font-family); background: var(--color-bg); color: var(--color-text);">
+    <%= render "shared/navbar" %>
+    <%= render "shared/flash" %>
+
+    <main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8">
+      <%= yield %>
+    </main>
+
+    <%= render "shared/footer" %>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+<h1 class="text-2xl font-bold mb-2"><%= @collection.title %></h1>
+<p class="mb-8" style="color: var(--color-muted);"><%= @collection.description %></p>
+
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+  <% @products.each do |product| %>
+    <%= render "products/card", product: product %>
+  <% end %>
+</div>
+
+<% if @products.empty? %>
+  <p class="text-center py-16" style="color: var(--color-muted);">No products in this collection yet.</p>
+<% end %>
+
+<% if @total_pages > 1 %>
+  <nav class="flex justify-center gap-2 mt-8">
+    <% (1..@total_pages).each do |page| %>
+      <%= link_to page, collection_path(@collection.slug, page: page),
+          class: "px-3 py-1 rounded text-sm #{page == @page ? 'text-white' : ''}",
+          style: page == @page ? "background: var(--color-primary);" : "border: 1px solid var(--color-surface);" %>
+    <% end %>
+  </nav>
+<% end %>
